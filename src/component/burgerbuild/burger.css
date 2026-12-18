@@ -1,0 +1,22 @@
+.burger {
+  width: 280px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bun {
+  width: 250px;
+  background: #d99a4a;
+  border: 2px solid #a66b29;
+}
+
+.bun.top { height: 55px; border-radius: 120px 120px 18px 18px; }
+.bun.bottom { height: 35px; border-radius: 10px 10px 40px 40px; }
+.ingredient { width: 230px; height: 18px; margin: 3px 0; border-radius: 8px; }
+.meat { background: #663300; }
+.cheese { background: #ffd966; }
+.salad { background: #5fb64b; }
+.tomato { background: #d94b3d; }
