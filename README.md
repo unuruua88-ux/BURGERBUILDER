@@ -4,6 +4,8 @@
 
 **🌐 Сайт / Live site:** https://burger-build-ten.vercel.app
 
+**💻 GitHub репо / Repository:** https://github.com/unuruua88-ux/BURGERBUILDER
+
 ## Монгол
 
 [![Бургер Бүтээгч](docs/screenshot.png)](https://burger-build-ten.vercel.app)
