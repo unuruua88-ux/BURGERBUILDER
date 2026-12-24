@@ -22,6 +22,10 @@
 
 ![Захиалгын хуудас](docs/checkout.png)
 
+**Миний бүртгэл:** цуглуулсан оноо, сугалаа, онооны түүхээ харна.
+
+![Миний бүртгэл](docs/account.png)
+
 ### Компьютер дээрээ ажиллуулах
 
 ```bash
@@ -56,6 +60,10 @@ A React app for building your own burger from ingredients and ordering it for de
 **Checkout page:** fill in the delivery details and confirm the order.
 
 ![Checkout page](docs/checkout-en.png)
+
+**My account:** see your points, lottery tickets and points history.
+
+![My account](docs/account-en.png)
 
 ### Run locally
 
