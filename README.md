@@ -47,6 +47,8 @@ npm start
 
 Туршиж байхдаа хийсэн захиалга, оноо, сугалааг нэг товчоор цэвэрлэж болно.
 
+![Хөгжүүлэлтийн хэрэгсэл](docs/devtools.png)
+
 1. `npm start`-аар ажиллуулаад **Миний бүртгэл** хуудсыг нээнэ.
 2. Хуудасны хамгийн доор байрлах **🗑️ Туршилтын өгөгдөл устгах** товчийг дарна.
 3. Баталгаажуулах асуултад **OK** дарахад өгөгдөл устаж, хуудас дахин ачаална.
@@ -109,6 +111,8 @@ Then open http://localhost:3000 in your browser.
 ### Clearing test data
 
 You can wipe the orders, points and tickets you made while testing with one button.
+
+![Developer tools](docs/devtools-en.png)
 
 1. Start the app with `npm start` and open the **My account** page.
 2. Click **🗑️ Clear test data** at the very bottom of the page.
