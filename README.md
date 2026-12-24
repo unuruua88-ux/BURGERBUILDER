@@ -4,6 +4,8 @@
 
 **🌐 Сайт / Live site:** https://burger-build-ten.vercel.app
 
+[![Бургер Бүтээгч — Burger Builder](docs/screenshot.png)](https://burger-build-ten.vercel.app)
+
 ## Монгол
 
 Орцоо сонгоод өөрийн бургерийг бүтээж, хүргэлтээр захиалах React апп.
