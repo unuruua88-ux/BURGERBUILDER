@@ -43,6 +43,22 @@ npm start
 
 Дараа нь браузераар http://localhost:3000 хаягийг нээнэ.
 
+### Туршилтын өгөгдөл устгах
+
+Туршиж байхдаа хийсэн захиалга, оноо, сугалааг нэг товчоор цэвэрлэж болно.
+
+1. `npm start`-аар ажиллуулаад **Миний бүртгэл** хуудсыг нээнэ.
+2. Хуудасны хамгийн доор байрлах **🗑️ Туршилтын өгөгдөл устгах** товчийг дарна.
+3. Баталгаажуулах асуултад **OK** дарахад өгөгдөл устаж, хуудас дахин ачаална.
+
+| Устгана | Үлдээнэ |
+| --- | --- |
+| Бүх захиалга | Хүргэлтийн маягтад хадгалсан нэр, утас, хаяг |
+| Бүх бүртгэл, оноо, сугалаа | Сонгосон хэл (MN / EN) |
+| Нэвтэрсэн төлөв, бүтээж байсан бургер | |
+
+Товч зөвхөн `npm start` (хөгжүүлэлтийн горим) үед харагдана. `npm run build` хийсэн хувилбарт болон Vercel дээрх сайтад огт харагдахгүй, тиймээс жинхэнэ хэрэглэгчид санамсаргүй дарах боломжгүй. Уг үйлдлийг буцаах боломжгүй.
+
 ### Байршуулалт
 
 `master` салбар руу push хийх бүрт [Vercel](https://vercel.com) сайтыг автоматаар шинэчилнэ.
@@ -89,6 +105,22 @@ npm start
 ```
 
 Then open http://localhost:3000 in your browser.
+
+### Clearing test data
+
+You can wipe the orders, points and tickets you made while testing with one button.
+
+1. Start the app with `npm start` and open the **My account** page.
+2. Click **🗑️ Clear test data** at the very bottom of the page.
+3. Confirm with **OK**. The data is deleted and the page reloads.
+
+| Deleted | Kept |
+| --- | --- |
+| All orders | Name, phone and address saved in the delivery form |
+| All accounts, points and tickets | Chosen language (MN / EN) |
+| Login state and the burger in progress | |
+
+The button appears only in development mode (`npm start`). It is not part of the `npm run build` output or the Vercel site, so real visitors can never click it by accident. This action cannot be undone.
 
 ### Deployment
 
