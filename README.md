@@ -18,6 +18,10 @@
 - **Оноо ба сугалаа:** 10,000₮-өөс дээш захиалга бүрт 10 оноо, 10 оноогоор Шинэ жилийн супер шагналын сугалаа.
 - **Хоёр хэл:** Монгол (₮) болон English ($).
 
+**Хэл солих:** баруун дээд буланд байрлах **MN / EN** товчоор хэлээ сонгоно. English сонгоход бүх текст англи болж, үнэ доллараар ($) харагдана. Сонгосон хэл хадгалагдана.
+
+![Хэл солих товч](docs/language.png)
+
 **Захиалгын хуудас:** хүргэлтийн мэдээлэл бөглөж, захиалгаа баталгаажуулна.
 
 ![Захиалгын хуудас](docs/checkout.png)
@@ -82,6 +86,10 @@ A React app for building your own burger from ingredients and ordering it for de
 - **Order tracking:** Confirmed → Preparing → On the way → Delivered.
 - **Points and lottery:** earn 10 points on every order of 10,000₮ or more; 10 points buy a ticket for the New Year super-prize lottery.
 - **Two languages:** Mongolian (₮) and English ($, converted from tugrug at a fixed rate).
+
+**Language switch:** pick a language with the **MN / EN** buttons in the top-right corner. In English all text is translated and prices are shown in dollars ($). Your choice is remembered.
+
+![Language switch](docs/language.png)
 
 **Checkout page:** fill in the delivery details and confirm the order.
 
