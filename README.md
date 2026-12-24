@@ -1,10 +1,14 @@
 # 🍔 Бургер Бүтээгч (Burger Builder)
 
+**[Монгол](#монгол) · [English](#english)**
+
+**🌐 Сайт / Live site:** https://burger-build-ten.vercel.app
+
+## Монгол
+
 Орцоо сонгоод өөрийн бургерийг бүтээж, хүргэлтээр захиалах React апп.
 
-**🌐 Сайт:** https://burger-build-ten.vercel.app
-
-## Боломжууд
+### Боломжууд
 
 - **Бургер бүтээх:** мах, бяслаг, салат, улаан лооль нэмж хасахад бургерийн зураг шууд шинэчлэгдэнэ.
 - **Хүргэлтийн захиалга:** нэр, утас, хаяг (дүүрэг, хороо, байр), төлбөрийн хэлбэрийг бөглөж баталгаажуулна.
@@ -12,7 +16,7 @@
 - **Оноо ба сугалаа:** 10,000₮-өөс дээш захиалга бүрт 10 оноо, 10 оноогоор Шинэ жилийн супер шагналын сугалаа.
 - **Хоёр хэл:** Монгол (₮) болон English ($).
 
-## Компьютер дээрээ ажиллуулах
+### Компьютер дээрээ ажиллуулах
 
 ```bash
 npm install
@@ -21,8 +25,37 @@ npm start
 
 Дараа нь браузераар http://localhost:3000 хаягийг нээнэ.
 
-## Байршуулалт
+### Байршуулалт
 
 `master` салбар руу push хийх бүрт [Vercel](https://vercel.com) сайтыг автоматаар шинэчилнэ.
 
 > Захиалга, оноо, сугалаа нь хэрэглэгчийн браузерт (localStorage) хадгалагддаг сургалтын хувилбар юм.
+
+---
+
+## English
+
+A React app for building your own burger from ingredients and ordering it for delivery.
+
+### Features
+
+- **Build a burger:** add or remove meat, cheese, salad and tomato and the burger preview updates instantly.
+- **Delivery checkout:** enter your name, phone, address (district, khoroo, building) and payment method, then confirm.
+- **Order tracking:** Confirmed → Preparing → On the way → Delivered.
+- **Points and lottery:** earn 10 points on every order of 10,000₮ or more; 10 points buy a ticket for the New Year super-prize lottery.
+- **Two languages:** Mongolian (₮) and English ($, converted from tugrug at a fixed rate).
+
+### Run locally
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:3000 in your browser.
+
+### Deployment
+
+Every push to the `master` branch redeploys the site automatically on [Vercel](https://vercel.com).
+
+> This is a learning project: orders, points and tickets are stored in the user's browser (localStorage).
