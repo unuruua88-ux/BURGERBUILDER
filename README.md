@@ -18,6 +18,10 @@
 - **Оноо ба сугалаа:** 10,000₮-өөс дээш захиалга бүрт 10 оноо, 10 оноогоор Шинэ жилийн супер шагналын сугалаа.
 - **Хоёр хэл:** Монгол (₮) болон English ($).
 
+**Захиалгын хуудас:** хүргэлтийн мэдээлэл бөглөж, захиалгаа баталгаажуулна.
+
+![Захиалгын хуудас](docs/checkout.png)
+
 ### Компьютер дээрээ ажиллуулах
 
 ```bash
@@ -48,6 +52,10 @@ A React app for building your own burger from ingredients and ordering it for de
 - **Order tracking:** Confirmed → Preparing → On the way → Delivered.
 - **Points and lottery:** earn 10 points on every order of 10,000₮ or more; 10 points buy a ticket for the New Year super-prize lottery.
 - **Two languages:** Mongolian (₮) and English ($, converted from tugrug at a fixed rate).
+
+**Checkout page:** fill in the delivery details and confirm the order.
+
+![Checkout page](docs/checkout-en.png)
 
 ### Run locally
 
