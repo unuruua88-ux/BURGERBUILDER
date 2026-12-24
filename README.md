@@ -22,6 +22,10 @@
 
 ![Захиалгын хуудас](docs/checkout.png)
 
+**Захиалгыг хянах:** захиалга аль шатандаа явж байгаа, хэзээ хүргэгдэх, хэдэн оноо авсныг харуулна.
+
+![Захиалгыг хянах](docs/tracking.png)
+
 **Миний бүртгэл:** цуглуулсан оноо, сугалаа, онооны түүхээ харна.
 
 ![Миний бүртгэл](docs/account.png)
@@ -60,6 +64,10 @@ A React app for building your own burger from ingredients and ordering it for de
 **Checkout page:** fill in the delivery details and confirm the order.
 
 ![Checkout page](docs/checkout-en.png)
+
+**Order tracking:** see which stage your order is at, when it will arrive and how many points you earned.
+
+![Order tracking](docs/tracking-en.png)
 
 **My account:** see your points, lottery tickets and points history.
 
