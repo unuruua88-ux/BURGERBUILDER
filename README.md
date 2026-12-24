@@ -4,9 +4,9 @@
 
 **🌐 Сайт / Live site:** https://burger-build-ten.vercel.app
 
-[![Бургер Бүтээгч — Burger Builder](docs/screenshot.png)](https://burger-build-ten.vercel.app)
-
 ## Монгол
+
+[![Бургер Бүтээгч](docs/screenshot.png)](https://burger-build-ten.vercel.app)
 
 Орцоо сонгоод өөрийн бургерийг бүтээж, хүргэлтээр захиалах React апп.
 
@@ -36,6 +36,8 @@ npm start
 ---
 
 ## English
+
+[![Burger Builder](docs/screenshot-en.png)](https://burger-build-ten.vercel.app)
 
 A React app for building your own burger from ingredients and ordering it for delivery.
 
