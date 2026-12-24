@@ -1,37 +1,73 @@
 import React, { useEffect, useState } from 'react';
 import './order.css';
+import { STATUS_STEPS, formatAddress, formatDateTime, getStatusIndex } from '../../orderStatus';
+import { formatOrderTotal } from '../../money';
+import { useLang } from '../../i18n';
 
-function OrdersPage({ onBack }) {
+function OrdersPage({ onBack, onTrack }) {
+  const { t, lang, locale } = useLang();
   const [orders, setOrders] = useState([]);
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
-    setOrders(JSON.parse(localStorage.getItem('burgerOrders') || '[]'));
+    try {
+      setOrders(JSON.parse(localStorage.getItem('burgerOrders') || '[]'));
+    } catch {
+      setOrders([]);
+    }
+    // Төлөвүүдийг минут тутам шинэчилнэ
+    const timer = setInterval(() => setNow(Date.now()), 60000);
+    return () => clearInterval(timer);
   }, []);
-
-  const formatDate = (value) => {
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? 'Мэдээлэл алга' : date.toLocaleString('mn-MN');
-  };
 
   return (
     <div className="orders-page">
-      <h2>Таны захиалгууд</h2>
-      <p>Нийт захиалга: {orders.length}</p>
+      <h2>{t('orders.title')}</h2>
+      <p>{t('orders.count', { count: orders.length })}</p>
       {orders.length === 0 ? (
-        <p>Захиалга олдсонгүй.</p>
+        <p>{t('orders.empty')}</p>
       ) : (
         <div className="orders-list">
-          {orders.map((order) => (
-            <div className="order-item" key={order.id}>
-              <h3>Захиалгын дугаар: {order.id}</h3>
-              <p>Огноо: {formatDate(order.createdAt)}</p>
-              <p>Мах: {order.items?.meat || 0} · Бяслаг: {order.items?.cheese || 0} · Салат: {order.items?.salad || 0} · Улаан лооль: {order.items?.tomato || 0}</p>
-              <p>Нийт үнэ: ${Number(order.totalPrice || 0).toFixed(2)}</p>
-            </div>
-          ))}
+          {orders.map((order) => {
+            const step = STATUS_STEPS[getStatusIndex(order, now)];
+            const items = order.items || {};
+            return (
+              <div className="order-item" key={order.id}>
+                <div className="order-item-head">
+                  <h3>{t('common.orderId', { id: order.id })}</h3>
+                  <span className={`status-badge status-${step.key}`}>
+                    {step.icon} {t(`status.${step.key}`)}
+                  </span>
+                </div>
+                <p>{t('orders.date', { date: formatDateTime(order.createdAt, locale) || t('common.noData') })}</p>
+                <p>
+                  {['meat', 'cheese', 'salad', 'tomato']
+                    .map((name) => `${t(`ing.${name}`)}: ${items[name] || 0}`)
+                    .join(' · ')}
+                </p>
+                {order.customer && (
+                  <p className="order-customer">
+                    📍 {order.customer.name} · {order.customer.phone} · {formatAddress(order.customer, lang)}
+                  </p>
+                )}
+                <div className="order-item-foot">
+                  {onTrack && (
+                    <button type="button" className="track-button" onClick={() => onTrack(order)}>
+                      {t('orders.track')}
+                    </button>
+                  )}
+                  <p>{t('common.total', { price: formatOrderTotal(order, lang) })}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
-      {onBack && <button type="button" onClick={onBack}>Бургер бүтээгч рүү буцах</button>}
+      {onBack && (
+        <button type="button" className="orders-back" onClick={onBack}>
+          {t('common.backToBuilder')}
+        </button>
+      )}
     </div>
   );
 }

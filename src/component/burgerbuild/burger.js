@@ -1,9 +1,11 @@
 import React from 'react';
 import './burger.css';
+import { useLang } from '../../i18n';
 
 function Burger({ ingredients }) {
+  const { t } = useLang();
   return (
-    <div className="burger" aria-label="Бургерийн дүрслэл">
+    <div className="burger" aria-label={t('burger.aria')}>
       <div className="bun top" />
       {Array.from({ length: ingredients.meat }).map((_, index) => (
         <div className="ingredient meat" key={`meat-${index}`} />
@@ -17,7 +19,8 @@ function Burger({ ingredients }) {
       {Array.from({ length: ingredients.tomato }).map((_, index) => (
         <div className="ingredient tomato" key={`tomato-${index}`} />
       ))}
-      <div className="bun bottom" />
+      {/* "Орц нэмнэ үү!" бичгийг CSS нь data-empty-text-ээс уншина */}
+      <div className="bun bottom" data-empty-text={t('burger.empty')} />
     </div>
   );
 }

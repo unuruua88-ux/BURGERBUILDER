@@ -1,22 +1,169 @@
+/* ---------- Бургерийн хүрээ ---------- */
 .burger {
-  width: 280px;
-  min-height: 220px;
+  position: relative;
+  width: 320px;
+  min-height: 260px;
+  padding: 28px 20px 36px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(80, 45, 10, 0.12);
 }
 
+/* Тавагны сүүдэр */
+.burger::after {
+  content: '';
+  position: absolute;
+  bottom: 18px;
+  width: 260px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18), transparent 70%);
+  z-index: 0;
+}
+
+/* ---------- Талх ---------- */
 .bun {
-  width: 250px;
-  background: #d99a4a;
-  border: 2px solid #a66b29;
+  position: relative;
+  z-index: 1;
+  width: 260px;
+  box-sizing: border-box;
+  border: 2px solid #b5712c;
 }
 
-.bun.top { height: 55px; border-radius: 120px 120px 18px 18px; }
-.bun.bottom { height: 35px; border-radius: 10px 10px 40px 40px; }
-.ingredient { width: 230px; height: 18px; margin: 3px 0; border-radius: 8px; }
-.meat { background: #663300; }
-.cheese { background: #ffd966; }
-.salad { background: #5fb64b; }
-.tomato { background: #d94b3d; }
+.bun.top {
+  height: 70px;
+  border-radius: 130px 130px 16px 16px;
+  background: radial-gradient(ellipse at 35% 25%, #f3bf73 0%, #e09d4c 45%, #c97f32 100%);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Кунжутын үр */
+.bun.top::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 7px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff6dc;
+  transform: translateX(-50%) rotate(20deg);
+  box-shadow:
+    -60px 14px 0 #fff6dc,
+    -32px -2px 0 #fff6dc,
+    -84px 30px 0 #fff6dc,
+    28px 6px 0 #fff6dc,
+    58px 18px 0 #fff6dc,
+    84px 32px 0 #fff6dc,
+    -14px 26px 0 #fff6dc,
+    18px 30px 0 #fff6dc;
+}
+
+.bun.bottom {
+  height: 40px;
+  margin-top: 2px;
+  border-radius: 10px 10px 36px 36px;
+  background: linear-gradient(to bottom, #e3a457, #c47a2f);
+}
+
+/* Орц байхгүй үед харагдах зөвлөмж */
+.bun.top + .bun.bottom::before {
+  content: attr(data-empty-text);
+  position: absolute;
+  top: -44px;
+  left: 0;
+  right: 0;
+  color: #8b4513;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.bun.top + .bun.bottom {
+  margin-top: 56px;
+}
+
+/* ---------- Орц ---------- */
+.ingredient {
+  position: relative;
+  z-index: 1;
+  width: 244px;
+  height: 18px;
+  margin: 2px 0;
+  border-radius: 8px;
+  animation: drop-in 0.25s ease-out;
+}
+
+/* Мах */
+.meat {
+  height: 26px;
+  border-radius: 14px;
+  background: linear-gradient(to bottom, #7a3f12, #4f260a);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.1), inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Бяслаг — ирмэгээсээ унжсан */
+.cheese {
+  width: 262px;
+  height: 10px;
+  border-radius: 3px;
+  background: #ffcf40;
+}
+
+.cheese::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 30px;
+  width: 22px;
+  height: 14px;
+  background: #ffcf40;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 110px -3px 0 #ffcf40, 180px -5px 0 #ffcf40;
+}
+
+.cheese + .ingredient,
+.cheese + .bun {
+  margin-top: 8px;
+}
+
+/* Салат — долгионтой ирмэг */
+.salad {
+  width: 266px;
+  height: 14px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 10px 0, transparent 7px, #5cb646 8px) 0 0 / 20px 100% repeat-x;
+}
+
+/* Улаан лооль — зүсмэлүүд */
+.tomato {
+  height: 14px;
+  background: transparent;
+  display: flex;
+}
+
+.tomato::before,
+.tomato::after {
+  content: '';
+  flex: 1;
+  margin: 0 2px;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #f07a62 25%, #d63a2a 70%);
+  border: 1px solid #b52a1d;
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

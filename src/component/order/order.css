@@ -1,19 +1,185 @@
+/* ---------- Захиалгын хуудас ---------- */
 .orders-page {
   max-width: 700px;
   margin: 0 auto;
-  padding: 20px;
-  background: white;
-  border-radius: 10px;
+  padding: 26px 24px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(80, 45, 10, 0.12);
 }
 
+.orders-page h2 {
+  margin: 0 0 6px;
+  color: #6b3410;
+  font-size: 22px;
+}
+
+/* Нийт захиалгын тоо */
+.orders-page > h2 + p {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #f3e8d9;
+  color: #8b4513;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* "Захиалга олдсонгүй" */
+.orders-page > p:nth-of-type(2) {
+  margin: 0 0 20px;
+  padding: 32px 16px;
+  border: 2px dashed #e2cdb3;
+  border-radius: 14px;
+  color: #9a7a5c;
+}
+
+/* ---------- Захиалгын жагсаалт ---------- */
 .orders-list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
 .order-item {
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 14px 18px;
+  border-left: 5px solid #d99a4a;
+  border-radius: 12px;
+  background: #faf5ee;
   text-align: left;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.order-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(80, 45, 10, 0.12);
+}
+
+.order-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.order-item h3 {
+  margin: 0;
+  color: #3a2a1a;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Төлөвийн шошго */
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-confirmed {
+  background: #e3eefc;
+  color: #1f5fa8;
+}
+
+.status-preparing {
+  background: #fdf0e2;
+  color: #8b4513;
+}
+
+.status-on_the_way {
+  background: #fff4cc;
+  color: #8a6100;
+}
+
+.status-delivered {
+  background: #e6f4e9;
+  color: #2a7339;
+}
+
+.order-item .order-customer {
+  color: #3a2a1a;
+}
+
+.order-item p {
+  margin: 4px 0;
+  color: #5a4632;
+  font-size: 14px;
+}
+
+/* Огноо */
+.order-item > p:first-of-type {
+  color: #9a7a5c;
+  font-size: 13px;
+}
+
+/* Хянах товч + нийт үнэ */
+.order-item-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #ead9c4;
+}
+
+.order-item-foot p {
+  margin: 0 0 0 auto;
+  color: #2a7339;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.track-button {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #8b4513;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px #d8b48f;
+  transition: background 0.15s;
+}
+
+.track-button:hover {
+  background: #fdf0e2;
+}
+
+.track-button:focus-visible {
+  outline: 3px solid #f0b357;
+  outline-offset: 2px;
+}
+
+/* ---------- Буцах товч ---------- */
+.orders-page > button {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #8b4513;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.orders-page > button:hover {
+  background: #a0541b;
+}
+
+.orders-page > button:active {
+  transform: scale(0.97);
+}
+
+.orders-page > button:focus-visible {
+  outline: 3px solid #f0b357;
+  outline-offset: 2px;
 }
