@@ -87,7 +87,7 @@ function DevTools() {
 }
 
 function AccountPage({ onBack }) {
-  const { t, locale, money } = useLang();
+  const { t, lang, money } = useLang();
   const [phone, setPhone] = useState(getCurrentPhone);
   const [account, setAccount] = useState(() => getAccount(getCurrentPhone()));
   // Мессежийг түлхүүрээр хадгалж, хэл солигдоход дахин орчуулна
@@ -229,7 +229,7 @@ function AccountPage({ onBack }) {
                   {entry.type === 'earn'
                     ? t('account.historyOrder', { id: entry.orderId })
                     : t('account.historyTickets', { count: entry.tickets })}
-                  <small>{formatDateTime(entry.at, locale)}</small>
+                  <small>{formatDateTime(entry.at, lang)}</small>
                 </span>
                 <strong className={entry.points >= 0 ? 'plus' : 'minus'}>
                   {entry.points >= 0 ? `+${entry.points}` : entry.points}

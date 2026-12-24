@@ -13,7 +13,7 @@ import { useLang } from '../i18n';
 const ITEM_ICONS = { meat: '🥩', cheese: '🧀', salad: '🥬', tomato: '🍅' };
 
 function DeliveryPage({ order, onBack, onViewOrders, onViewAccount }) {
-  const { t, lang, locale } = useLang();
+  const { t, lang } = useLang();
   const [now, setNow] = useState(Date.now());
   const statusIndex = getStatusIndex(order, now);
   const delivered = statusIndex === STATUS_STEPS.length - 1;
@@ -28,7 +28,7 @@ function DeliveryPage({ order, onBack, onViewOrders, onViewAccount }) {
   const items = order?.items || {};
   const customer = order?.customer;
   const deliveryTime = getDeliveryTime(order);
-  const time = formatClock(deliveryTime, locale) || t('common.noData');
+  const time = formatClock(deliveryTime, lang) || t('common.noData');
   const minutesLeft = deliveryTime ? Math.max(0, Math.ceil((deliveryTime - now) / 60000)) : 0;
 
   return (

@@ -280,7 +280,6 @@ export function LanguageProvider({ children }) {
     () => ({
       lang,
       setLang,
-      locale: lang === 'en' ? 'en-US' : 'mn-MN',
       t: (key, params = {}) => {
         const text = DICT[lang][key] ?? DICT.mn[key] ?? key;
         return text.replace(/\{(\w+)\}/g, (match, name) =>

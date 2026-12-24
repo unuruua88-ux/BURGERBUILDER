@@ -5,7 +5,7 @@ import { formatOrderTotal } from '../../money';
 import { useLang } from '../../i18n';
 
 function OrdersPage({ onBack, onTrack }) {
-  const { t, lang, locale } = useLang();
+  const { t, lang } = useLang();
   const [orders, setOrders] = useState([]);
   const [now, setNow] = useState(Date.now());
 
@@ -39,7 +39,7 @@ function OrdersPage({ onBack, onTrack }) {
                     {step.icon} {t(`status.${step.key}`)}
                   </span>
                 </div>
-                <p>{t('orders.date', { date: formatDateTime(order.createdAt, locale) || t('common.noData') })}</p>
+                <p>{t('orders.date', { date: formatDateTime(order.createdAt, lang) || t('common.noData') })}</p>
                 <p>
                   {['meat', 'cheese', 'salad', 'tomato']
                     .map((name) => `${t(`ing.${name}`)}: ${items[name] || 0}`)

@@ -50,12 +50,33 @@ export const getDeliveryTime = (order) => {
   return Number.isNaN(start) ? null : new Date(start + DELIVERY_MINUTES * 60000);
 };
 
-export const formatClock = (date, locale = 'mn-MN') =>
-  date ? date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) : '';
+// Огноо, цагийг браузерын хэлний тохиргооноос хамаарахгүй тогтсон хэлбэрээр харуулна.
+//   mn: "2026.12.24 14:20"      en: "Dec 24, 2026, 2:20 PM"
+const pad = (n) => String(n).padStart(2, '0');
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-export const formatDateTime = (value, locale = 'mn-MN') => {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '' : date.toLocaleString(locale);
+const toDate = (value) => {
+  const date = value instanceof Date ? value : new Date(value);
+  return value == null || Number.isNaN(date.getTime()) ? null : date;
+};
+
+export const formatClock = (value, lang = 'mn') => {
+  const date = toDate(value);
+  if (!date) return '';
+  if (lang === 'en') {
+    const hours = date.getHours() % 12 || 12;
+    return `${hours}:${pad(date.getMinutes())} ${date.getHours() < 12 ? 'AM' : 'PM'}`;
+  }
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
+export const formatDateTime = (value, lang = 'mn') => {
+  const date = toDate(value);
+  if (!date) return '';
+  if (lang === 'en') {
+    return `${MONTHS_EN[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}, ${formatClock(date, 'en')}`;
+  }
+  return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())} ${formatClock(date, 'mn')}`;
 };
 
 export const formatAddress = (customer, lang = 'mn') => {
