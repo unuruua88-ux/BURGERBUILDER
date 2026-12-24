@@ -26,6 +26,10 @@
 
 ![Захиалгыг хянах](docs/tracking.png)
 
+**Захиалгууд:** бүх захиалгаа төлөв, хаяг, үнийн хамт харж, "Хянах" товчоор аль ч захиалгынхаа явцыг нээнэ.
+
+![Захиалгууд](docs/orders.png)
+
 **Миний бүртгэл:** цуглуулсан оноо, сугалаа, онооны түүхээ харна.
 
 ![Миний бүртгэл](docs/account.png)
@@ -68,6 +72,10 @@ A React app for building your own burger from ingredients and ordering it for de
 **Order tracking:** see which stage your order is at, when it will arrive and how many points you earned.
 
 ![Order tracking](docs/tracking-en.png)
+
+**Orders:** see all your orders with their status, address and price, and open any order's progress with "Track".
+
+![Orders](docs/orders-en.png)
 
 **My account:** see your points, lottery tickets and points history.
 
