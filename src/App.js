@@ -6,6 +6,10 @@ import OrdersPage from './component/order/order';
 import CheckoutPage from './pages/checkout';
 import DeliveryPage from './pages/delivery';
 import AccountPage from './pages/account';
+import LoginPage from './pages/login';
+import RegisterPage from './pages/register';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from './firebase/config';
 import { awardPoints, calcPoints, setCurrentPhone } from './loyalty';
 import { CURRENCY } from './money';
 import { LANGUAGES, useLang } from './i18n';
@@ -14,7 +18,7 @@ import { LANGUAGES, useLang } from './i18n';
 const BASE_PRICE = 5000;
 const INGREDIENT_PRICES = { meat: 3000, cheese: 1500, salad: 1000, tomato: 1000 };
 const EMPTY_INGREDIENTS = { meat: 0, cheese: 0, salad: 0, tomato: 0 };
-const PAGES = ['builder', 'checkout', 'delivery', 'orders', 'account'];
+const PAGES = ['builder', 'checkout', 'delivery', 'orders', 'account', 'login', 'register'];
 
 const readJSON = (storage, key, fallback) => {
   try {
@@ -50,11 +54,32 @@ const loadPage = (ingredients, trackedOrder) => {
   return saved;
 };
 
+// Firebase User объектоос толгойд харуулах мэдээллийг л авна
+const toPlainUser = (u) => (u ? { email: u.email, displayName: u.displayName } : null);
+
 function App() {
   const { t, lang, setLang } = useLang();
   const [ingredients, setIngredients] = useState(loadIngredients);
   const [trackedOrder, setTrackedOrder] = useState(loadTrackedOrder);
   const [page, setPage] = useState(() => loadPage(loadIngredients(), loadTrackedOrder()));
+  // Firebase-ээр нэвтэрсэн хэрэглэгч (null бол нэвтрээгүй)
+  const [user, setUser] = useState(null);
+
+  // Нэвтрэлтийн төлөвийг сонсох: хуудас шинэчлэхэд ч нэвтэрсэн хэвээр үлдэнэ
+  useEffect(() => {
+    if (!auth) return undefined;
+    return onAuthStateChanged(auth, (u) => setUser(toPlainUser(u)));
+  }, []);
+
+  // Нэвтэрсэн хэрэглэгч нэвтрэх/бүртгүүлэх хуудсанд байх шаардлагагүй
+  useEffect(() => {
+    if (user && (page === 'login' || page === 'register')) setPage('builder');
+  }, [user, page]);
+
+  const logout = async () => {
+    if (auth) await signOut(auth);
+    setPage('builder');
+  };
 
   useEffect(() => {
     sessionStorage.setItem('burgerPage', page);
@@ -138,6 +163,26 @@ function App() {
     if (page === 'account') {
       return <AccountPage onBack={() => setPage('builder')} />;
     }
+    if (page === 'login') {
+      return (
+        <LoginPage
+          onLoggedIn={() => setPage('builder')}
+          onGoRegister={() => setPage('register')}
+        />
+      );
+    }
+    if (page === 'register') {
+      return (
+        <RegisterPage
+          onRegistered={(newUser) => {
+            // updateProfile нь onAuthStateChanged-ийн дараа дуусдаг тул нэрийг шууд шинэчилнэ
+            setUser(toPlainUser(newUser));
+            setPage('builder');
+          }}
+          onGoLogin={() => setPage('login')}
+        />
+      );
+    }
     if (page === 'orders') {
       return <OrdersPage onBack={() => setPage('builder')} onTrack={trackOrder} />;
     }
@@ -177,6 +222,23 @@ function App() {
               </button>
             ))}
           </nav>
+          {/* Нэвтрэх / Гарах (Firebase Auth) */}
+          {user ? (
+            <>
+              <span className="auth-user">👤 {user.displayName || user.email}</span>
+              <button type="button" onClick={logout}>
+                {t('nav.logout')}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className={page === 'login' || page === 'register' ? 'active' : ''}
+              onClick={() => setPage('login')}
+            >
+              {t('nav.login')}
+            </button>
+          )}
           {/* Хэл сонгох: MN / EN */}
           <div className="lang-switch" role="group" aria-label={t('lang.label')}>
             {LANGUAGES.map((option) => (

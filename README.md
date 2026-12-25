@@ -49,6 +49,17 @@ npm start
 
 Дараа нь браузераар http://localhost:3000 хаягийг нээнэ.
 
+### Нэвтрэх / Бүртгүүлэх (Firebase Auth)
+
+Толгой хэсгийн **Нэвтрэх** товчоор имэйл, нууц үгээр бүртгүүлж эсвэл нэвтэрнэ. Үүнийг ажиллуулахын тулд:
+
+1. [Firebase Console](https://console.firebase.google.com/) дээр төсөл үүсгээд **Web app** нэмнэ.
+2. **Authentication → Sign-in method** хэсэгт **Email/Password**-г идэвхжүүлнэ.
+3. `.env.example`-ийг `.env` нэрээр хуулж, **Project settings → Your apps → SDK setup and configuration** доторх утгуудаар бөглөнө.
+4. `npm start`-ийг дахин ажиллуулна (`.env` зөвхөн эхлэхэд уншигддаг).
+
+`.env` нь `.gitignore`-д орсон тул git-д орохгүй. Vercel дээр мөн адил хувьсагчдыг **Settings → Environment Variables** хэсэгт нэмнэ.
+
 ### Туршилтын өгөгдөл устгах
 
 Туршиж байхдаа хийсэн захиалга, оноо, сугалааг нэг товчоор цэвэрлэж болно.
@@ -117,6 +128,17 @@ npm start
 ```
 
 Then open http://localhost:3000 in your browser.
+
+### Log in / Sign up (Firebase Auth)
+
+The **Log in** button in the header lets you sign up or log in with email and password. To make it work:
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/) and add a **Web app**.
+2. Enable **Email/Password** under **Authentication → Sign-in method**.
+3. Copy `.env.example` to `.env` and fill it in with the values from **Project settings → Your apps → SDK setup and configuration**.
+4. Restart `npm start` (`.env` is only read at startup).
+
+`.env` is listed in `.gitignore`, so it never goes into git. On Vercel, add the same variables under **Settings → Environment Variables**.
 
 ### Clearing test data
 

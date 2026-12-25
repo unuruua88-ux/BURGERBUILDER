@@ -1,0 +1,104 @@
+/* ---------- Нэвтрэх / Бүртгүүлэх ---------- */
+.auth-page {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  border: 2px solid #f5a54a;
+  background: #fff4e6;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(224, 123, 0, 0.18);
+  text-align: left;
+}
+
+.auth-page h2 {
+  margin: 0 0 16px;
+  color: #b85400;
+  font-size: 22px;
+  text-align: center;
+}
+
+.auth-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-page label {
+  margin-top: 8px;
+  color: #8b4513;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.auth-page input {
+  padding: 10px 12px;
+  border: 2px solid #f5c48a;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.auth-page input:focus {
+  border-color: #e07b00;
+  outline: none;
+}
+
+.auth-page small {
+  color: #a0622a;
+  font-size: 12px;
+}
+
+.auth-page button[type='submit'] {
+  margin-top: 16px;
+  padding: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e07b00;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-page button[type='submit']:hover:not(:disabled) {
+  background: #b85400;
+}
+
+.auth-page button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #ffe1dc;
+  color: #b3261e;
+  font-size: 13px;
+}
+
+.auth-switch {
+  margin: 16px 0 0;
+  color: #8b4513;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b85400;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Толгой хэсэг дэх хэрэглэгчийн нэр */
+.auth-user {
+  color: #8b4513;
+  font-size: 14px;
+  font-weight: bold;
+}
