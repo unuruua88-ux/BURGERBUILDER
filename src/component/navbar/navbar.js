@@ -35,14 +35,16 @@ function Navbar({ page, onNavigate, user, authLoading, onLogout }) {
       );
     }
     return (
-      <button
-        type="button"
-        className={onAuthPage ? 'active' : ''}
-        aria-current={onAuthPage ? 'page' : undefined}
-        onClick={() => onNavigate('login')}
-      >
-        {t('nav.login')}
-      </button>
+      <div className="navbar-user">
+        <button
+          type="button"
+          className={onAuthPage ? 'active' : ''}
+          aria-current={onAuthPage ? 'page' : undefined}
+          onClick={() => onNavigate('login')}
+        >
+          {t('nav.login')}
+        </button>
+      </div>
     );
   };
 

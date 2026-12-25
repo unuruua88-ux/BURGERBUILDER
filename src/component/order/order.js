@@ -69,9 +69,9 @@ function OrdersPage({ user, authLoading, onBack, onTrack }) {
       <p className="orders-source">
         {fromCloud ? t('orders.fromCloud', { email: user.email }) : t('orders.fromDevice')}
       </p>
-      {body || <p>{t('orders.count', { count: orders.length })}</p>}
+      {body || <p className="orders-count">{t('orders.count', { count: orders.length })}</p>}
       {body ? null : orders.length === 0 ? (
-        <p>{t('orders.empty')}</p>
+        <p className="orders-empty">{t('orders.empty')}</p>
       ) : (
         <div className="orders-list">
           {orders.map((order) => {

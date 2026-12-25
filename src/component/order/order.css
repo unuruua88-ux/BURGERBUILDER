@@ -16,7 +16,7 @@
 }
 
 /* Нийт захиалгын тоо */
-.orders-page > h2 + p {
+.orders-count {
   display: inline-block;
   margin: 0 0 20px;
   padding: 4px 14px;
@@ -28,7 +28,7 @@
 }
 
 /* "Захиалга олдсонгүй" */
-.orders-page > p:nth-of-type(2) {
+.orders-empty {
   margin: 0 0 20px;
   padding: 32px 16px;
   border: 2px dashed #e2cdb3;
@@ -186,8 +186,8 @@
 
 /* Захиалгын эх сурвалж (Firestore / энэ төхөөрөмж) */
 .orders-source {
-  margin-top: -4px;
-  color: #a0622a;
+  margin: 0 0 10px;
+  color: #9a7a5c;
   font-size: 13px;
 }
 

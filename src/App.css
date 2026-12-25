@@ -13,16 +13,26 @@
 }
 
 /* ---------- Толгой хэсэг ---------- */
+/* Гүйлгэхэд дээрээ наалдаж, ард нь бүдэгрүүлсэн тунгалаг дэвсгэртэй */
 .App-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  max-width: 900px;
-  margin: 0 auto 32px;
-  padding: 18px 0;
+  max-width: 1000px;
+  margin: 0 auto 28px;
+  padding: 14px 0;
   border-bottom: 2px solid #ead9c4;
+  background: rgba(246, 242, 235, 0.85);
+  /* Дэвсгэрийг дэлгэцийн бүтэн өргөнд сунгана (агуулга нь голдоо үлдэнэ) */
+  box-shadow: 0 0 0 100vmax rgba(246, 242, 235, 0.85);
+  clip-path: inset(0 -100vmax);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .App-header h1 {
@@ -106,13 +116,37 @@
   margin: 0 auto;
 }
 
+/* Бүтээгч хуудасны гарчиг */
+.builder-hero {
+  flex-basis: 100%;
+  margin-bottom: -12px;
+}
+
+.builder-hero h2 {
+  margin: 0;
+  background: linear-gradient(135deg, #c8641a, #6b3410);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+}
+
+.builder-hero p {
+  margin: 8px 0 0;
+  color: #9a7a5c;
+  font-size: 16px;
+}
+
 /* ---------- Жижиг дэлгэц ---------- */
 @media (max-width: 600px) {
   .App {
     padding: 0 12px 24px;
   }
 
+  /* Гар утсан дээр header өндөр тул наалдуулахгүй */
   .App-header {
+    position: static;
     justify-content: center;
     margin-bottom: 20px;
   }
@@ -127,5 +161,9 @@
 
   .App main {
     gap: 20px;
+  }
+
+  .builder-hero {
+    margin-bottom: 0;
   }
 }

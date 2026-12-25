@@ -1,20 +1,27 @@
 /* ---------- Нэвтрэх / Бүртгүүлэх ---------- */
+/* Захиалгууд хуудастай ижил цагаан карт, бор өнгө */
 .auth-page {
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto;
-  padding: 28px 24px;
-  border: 2px solid #f5a54a;
-  background: #fff4e6;
+  padding: 30px 28px;
   border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(224, 123, 0, 0.18);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(80, 45, 10, 0.12);
   text-align: left;
 }
 
 .auth-page h2 {
-  margin: 0 0 16px;
-  color: #b85400;
-  font-size: 22px;
+  margin: 0 0 18px;
+  color: #6b3410;
+  font-size: 24px;
   text-align: center;
+}
+
+.auth-page h2::before {
+  content: '🍔';
+  display: block;
+  margin-bottom: 6px;
+  font-size: 36px;
 }
 
 .auth-page form {
@@ -25,62 +32,89 @@
 
 .auth-page label {
   margin-top: 8px;
-  color: #8b4513;
+  color: #6b3410;
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .auth-page input {
-  padding: 10px 12px;
-  border: 2px solid #f5c48a;
-  border-radius: 10px;
-  background: #fff;
+  padding: 11px 14px;
+  border: 2px solid #ead9c4;
+  border-radius: 12px;
+  background: #faf5ee;
+  color: #3a2a1a;
   font-size: 15px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
 .auth-page input:focus {
-  border-color: #e07b00;
+  border-color: #d99a4a;
   outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(240, 179, 87, 0.25);
 }
 
 .auth-page small {
-  color: #a0622a;
+  color: #9a7a5c;
   font-size: 12px;
 }
 
 .auth-page button[type='submit'] {
-  margin-top: 16px;
-  padding: 12px;
+  margin-top: 18px;
+  padding: 13px;
   border: 0;
-  border-radius: 999px;
-  background: #e07b00;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0a03c, #c8641a);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(200, 100, 26, 0.35);
+  transition: transform 0.1s, filter 0.15s;
 }
 
 .auth-page button[type='submit']:hover:not(:disabled) {
-  background: #b85400;
+  filter: brightness(1.08);
+}
+
+.auth-page button[type='submit']:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .auth-page button[type='submit']:disabled {
-  opacity: 0.6;
+  background: #d9cbbb;
+  box-shadow: none;
   cursor: not-allowed;
+}
+
+.auth-page button:focus-visible {
+  outline: 3px solid #f0b357;
+  outline-offset: 2px;
 }
 
 .auth-error {
   margin: 8px 0 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: #ffe1dc;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdecea;
   color: #b3261e;
   font-size: 13px;
 }
 
+/* Захиалахын өмнө нэвтрэхийг сануулах */
+.auth-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdf0dc;
+  color: #7a4a00;
+  font-size: 14px;
+  text-align: center;
+}
+
 .auth-switch {
-  margin: 16px 0 0;
-  color: #8b4513;
+  margin: 18px 0 0;
+  color: #9a7a5c;
   font-size: 14px;
   text-align: center;
 }
@@ -89,20 +123,9 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #b85400;
+  color: #8b4513;
   font: inherit;
   font-weight: bold;
   text-decoration: underline;
   cursor: pointer;
-}
-
-/* Захиалахын өмнө нэвтрэхийг сануулах */
-.auth-notice {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #fff0c2;
-  color: #7a4a00;
-  font-size: 14px;
-  text-align: center;
 }

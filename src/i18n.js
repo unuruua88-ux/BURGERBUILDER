@@ -21,6 +21,8 @@ const DICT = {
     'ing.salad': 'Салат',
     'ing.tomato': 'Улаан лооль',
 
+    'builder.title': 'Өөрийн бургерээ бүтээгээрэй',
+    'builder.subtitle': 'Дуртай орцоо сонгоод {minutes} минутад хүргүүлээрэй.',
     'burger.aria': 'Бургерийн дүрслэл',
     'burger.empty': 'Орц нэмнэ үү!',
 
@@ -174,6 +176,8 @@ const DICT = {
     'ing.salad': 'Salad',
     'ing.tomato': 'Tomato',
 
+    'builder.title': 'Build your own burger',
+    'builder.subtitle': 'Pick your favourite ingredients and get it delivered in {minutes} minutes.',
     'burger.aria': 'Burger preview',
     'burger.empty': 'Add ingredients!',
 

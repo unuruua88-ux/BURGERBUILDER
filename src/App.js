@@ -14,6 +14,8 @@ import { auth, db, isFirebaseConfigured } from './firebase/config';
 import { saveOrderToCloud } from './firebase/orders';
 import { awardPoints, calcPoints, setCurrentPhone } from './loyalty';
 import { CURRENCY } from './money';
+import { DELIVERY_MINUTES } from './orderStatus';
+import { useLang } from './i18n';
 
 // Үнэ төгрөгөөр
 const BASE_PRICE = 5000;
@@ -60,6 +62,7 @@ const loadPage = (ingredients, trackedOrder) => {
 const toPlainUser = (u) => (u ? { uid: u.uid, email: u.email, displayName: u.displayName } : null);
 
 function App() {
+  const { t } = useLang();
   const [ingredients, setIngredients] = useState(loadIngredients);
   const [trackedOrder, setTrackedOrder] = useState(loadTrackedOrder);
   const [page, setPage] = useState(() => loadPage(loadIngredients(), loadTrackedOrder()));
@@ -234,7 +237,11 @@ function App() {
       );
     }
     return (
-      <main>
+      <main className="builder">
+        <section className="builder-hero">
+          <h2>{t('builder.title')}</h2>
+          <p>{t('builder.subtitle', { minutes: DELIVERY_MINUTES })}</p>
+        </section>
         <Burger ingredients={ingredients} />
         <Controls
           ingredients={ingredients}

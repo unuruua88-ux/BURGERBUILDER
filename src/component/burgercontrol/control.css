@@ -34,9 +34,27 @@
 }
 
 .ingredient-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: #3a2a1a;
   font-weight: 600;
   font-size: 15px;
+}
+
+.ingredient-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(80, 45, 10, 0.12);
+  font-size: 16px;
+}
+
+.ingredient-name strong {
+  color: #8b4513;
 }
 
 /* ---------- Нэмэх / Хасах товч ---------- */
@@ -93,18 +111,18 @@
   padding: 14px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(to bottom, #1a87c9, #0f6aa3);
+  background: linear-gradient(135deg, #f0a03c, #c8641a);
   color: #fff;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 106, 163, 0.35);
+  box-shadow: 0 4px 12px rgba(200, 100, 26, 0.35);
   transition: transform 0.1s, box-shadow 0.15s, filter 0.15s;
 }
 
 .controls .order-button:hover:not(:disabled) {
   filter: brightness(1.1);
-  box-shadow: 0 6px 16px rgba(15, 106, 163, 0.45);
+  box-shadow: 0 6px 16px rgba(200, 100, 26, 0.45);
 }
 
 .controls .order-button:active:not(:disabled) {
@@ -112,7 +130,7 @@
 }
 
 .controls .order-button:disabled {
-  background: #b9c4cc;
+  background: #d9cbbb;
   box-shadow: none;
   cursor: not-allowed;
 }
