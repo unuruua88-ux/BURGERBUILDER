@@ -96,9 +96,13 @@
   cursor: pointer;
 }
 
-/* Толгой хэсэг дэх хэрэглэгчийн нэр */
-.auth-user {
-  color: #8b4513;
+/* Захиалахын өмнө нэвтрэхийг сануулах */
+.auth-notice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff0c2;
+  color: #7a4a00;
   font-size: 14px;
-  font-weight: bold;
+  text-align: center;
 }

@@ -6,7 +6,7 @@ import { authErrorKey } from './login';
 import './auth.css';
 
 // Шинэ хэрэглэгч бүртгэх: имэйл + нууц үг + харагдах нэр
-export default function RegisterPage({ onRegistered, onGoLogin }) {
+export default function RegisterPage({ notice, onRegistered, onGoLogin }) {
   const { t } = useLang();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,6 +34,7 @@ export default function RegisterPage({ onRegistered, onGoLogin }) {
   return (
     <section className="auth-page">
       <h2>{t('auth.registerTitle')}</h2>
+      {notice && <p className="auth-notice">{t(notice)}</p>}
       {!isFirebaseConfigured && <p className="auth-error">{t('auth.notConfigured')}</p>}
       <form onSubmit={onSubmit}>
         <label htmlFor="register-email">{t('auth.email')}</label>

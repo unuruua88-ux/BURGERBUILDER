@@ -183,3 +183,17 @@
   outline: 3px solid #f0b357;
   outline-offset: 2px;
 }
+
+/* Захиалгын эх сурвалж (Firestore / энэ төхөөрөмж) */
+.orders-source {
+  margin-top: -4px;
+  color: #a0622a;
+  font-size: 13px;
+}
+
+.orders-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffe1dc;
+  color: #b3261e;
+}

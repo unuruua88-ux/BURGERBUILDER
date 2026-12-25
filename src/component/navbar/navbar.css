@@ -1,0 +1,32 @@
+/* ---------- Navbar: нэвтэрсэн хэрэглэгч ---------- */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(80, 45, 10, 0.1);
+}
+
+.navbar-user-name {
+  max-width: 180px;
+  overflow: hidden;
+  color: #8b4513;
+  font-size: 14px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-loading {
+  padding: 8px 14px;
+  color: #a0622a;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .navbar-user-name {
+    max-width: 120px;
+  }
+}

@@ -35,6 +35,10 @@ const DICT = {
     'orders.empty': 'Захиалга олдсонгүй.',
     'orders.date': 'Огноо: {date}',
     'orders.track': 'Хянах',
+    'orders.loading': 'Захиалгуудыг ачаалж байна…',
+    'orders.error': 'Захиалгуудыг Firebase-ээс уншиж чадсангүй. Дахин оролдоно уу.',
+    'orders.fromCloud': '☁️ {email} бүртгэлийн захиалгууд (Firebase)',
+    'orders.fromDevice': '📱 Энэ төхөөрөмж дээр өгсөн захиалгууд. Нэвтэрвэл бүх төхөөрөмж дээрх захиалгаа харна.',
 
     'status.confirmed': 'Баталгаажсан',
     'status.preparing': 'Бэлтгэж байна',
@@ -145,6 +149,8 @@ const DICT = {
     'auth.err.network': 'Сүлжээний алдаа. Интернэт холболтоо шалгана уу.',
     'auth.err.notEnabled': 'Firebase Console дээр Email/Password нэвтрэлтийг идэвхжүүлээгүй байна.',
     'auth.err.generic': 'Алдаа гарлаа. Дахин оролдоно уу.',
+    'auth.checking': 'Шалгаж байна…',
+    'auth.loginToOrder': 'Захиалга өгөхийн тулд нэвтэрнэ үү. Бүртгэлгүй бол бүртгүүлээрэй.',
 
     'dev.label': '🛠️ Хөгжүүлэлтийн хэрэгсэл — зөвхөн localhost дээр харагдана',
     'dev.clear': '🗑️ Туршилтын өгөгдөл устгах',
@@ -182,6 +188,10 @@ const DICT = {
     'orders.empty': 'No orders found.',
     'orders.date': 'Date: {date}',
     'orders.track': 'Track',
+    'orders.loading': 'Loading orders…',
+    'orders.error': 'Could not load orders from Firebase. Please try again.',
+    'orders.fromCloud': '☁️ Orders for {email} (Firebase)',
+    'orders.fromDevice': '📱 Orders placed on this device. Log in to see your orders from every device.',
 
     'status.confirmed': 'Confirmed',
     'status.preparing': 'Preparing',
@@ -292,6 +302,8 @@ const DICT = {
     'auth.err.network': 'Network error. Check your internet connection.',
     'auth.err.notEnabled': 'Email/Password sign-in is not enabled in the Firebase Console.',
     'auth.err.generic': 'Something went wrong. Please try again.',
+    'auth.checking': 'Checking…',
+    'auth.loginToOrder': 'Please log in to place an order. No account yet? Sign up.',
 
     'dev.label': '🛠️ Developer tools — visible on localhost only',
     'dev.clear': '🗑️ Clear test data',

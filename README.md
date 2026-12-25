@@ -60,6 +60,11 @@ npm start
 
 `.env` нь `.gitignore`-д орсон тул git-д орохгүй. Vercel дээр мөн адил хувьсагчдыг **Settings → Environment Variables** хэсэгт нэмнэ.
 
+Firebase тохируулсан үед захиалга өгөхийн өмнө нэвтрэх шаардлагатай. Захиалга бүр нэвтэрсэн хэрэглэгчийн `userId`-тай **Cloud Firestore**-ийн `orders` цуглуулгад хадгалагдана. **Захиалгууд** хуудас нь нэвтэрсэн хэрэглэгчийн бүх төхөөрөмж дээрх захиалгыг Firestore-оос уншина. Үүний тулд:
+
+1. **Firestore Database → Create database** дарж өгөгдлийн сан үүсгэнэ.
+2. **Rules** хэсэгт [firestore.rules](firestore.rules) файлын агуулгыг хуулж **Publish** дарна. Ингэснээр хэрэглэгч бүр зөвхөн өөрийн захиалгыг харна.
+
 ### Туршилтын өгөгдөл устгах
 
 Туршиж байхдаа хийсэн захиалга, оноо, сугалааг нэг товчоор цэвэрлэж болно.
@@ -139,6 +144,11 @@ The **Log in** button in the header lets you sign up or log in with email and pa
 4. Restart `npm start` (`.env` is only read at startup).
 
 `.env` is listed in `.gitignore`, so it never goes into git. On Vercel, add the same variables under **Settings → Environment Variables**.
+
+When Firebase is configured, you must log in before placing an order. Each order is saved to the `orders` collection in **Cloud Firestore** with the signed-in user's `userId`, and the **Orders** page reads that user's orders from every device. To set it up:
+
+1. Create a database under **Firestore Database → Create database**.
+2. Paste the contents of [firestore.rules](firestore.rules) under **Rules** and click **Publish**, so each user can see only their own orders.
 
 ### Clearing test data
 

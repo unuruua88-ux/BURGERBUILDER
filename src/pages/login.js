@@ -20,7 +20,7 @@ const ERROR_KEYS = {
 export const authErrorKey = (error) => ERROR_KEYS[error?.code] || 'auth.err.generic';
 
 // Бүртгэлтэй хэрэглэгч имэйл, нууц үгээр нэвтэрнэ
-export default function LoginPage({ onLoggedIn, onGoRegister }) {
+export default function LoginPage({ notice, onGoRegister }) {
   const { t } = useLang();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,8 +34,8 @@ export default function LoginPage({ onLoggedIn, onGoRegister }) {
     setError('');
     setLoading(true);
     try {
-      const cred = await signInWithEmailAndPassword(auth, email, password);
-      onLoggedIn(cred.user);
+      // Амжилттай бол onAuthStateChanged-ээр App дараагийн хуудас руу шилжүүлнэ
+      await signInWithEmailAndPassword(auth, email, password);
     } catch (err) {
       console.error('Error logging in:', err);
       setError(authErrorKey(err));
@@ -46,6 +46,7 @@ export default function LoginPage({ onLoggedIn, onGoRegister }) {
   return (
     <section className="auth-page">
       <h2>{t('auth.loginTitle')}</h2>
+      {notice && <p className="auth-notice">{t(notice)}</p>}
       {!isFirebaseConfigured && <p className="auth-error">{t('auth.notConfigured')}</p>}
       <form onSubmit={onSubmit}>
         <label htmlFor="login-email">{t('auth.email')}</label>

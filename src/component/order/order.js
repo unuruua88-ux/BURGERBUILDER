@@ -3,28 +3,74 @@ import './order.css';
 import { STATUS_STEPS, formatAddress, formatDateTime, getStatusIndex } from '../../orderStatus';
 import { formatOrderTotal } from '../../money';
 import { useLang } from '../../i18n';
+import { db } from '../../firebase/config';
+import { fetchUserOrders } from '../../firebase/orders';
 
-function OrdersPage({ onBack, onTrack }) {
+const loadLocalOrders = () => {
+  try {
+    return JSON.parse(localStorage.getItem('burgerOrders') || '[]');
+  } catch {
+    return [];
+  }
+};
+
+// Нэвтэрсэн бол Firestore-оос зөвхөн өөрийн захиалгуудыг, эс бөгөөс энэ төхөөрөмжийнхийг харуулна
+function OrdersPage({ user, authLoading, onBack, onTrack }) {
   const { t, lang } = useLang();
   const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [now, setNow] = useState(Date.now());
+  const uid = user?.uid;
+  const fromCloud = Boolean(uid && db);
 
   useEffect(() => {
-    try {
-      setOrders(JSON.parse(localStorage.getItem('burgerOrders') || '[]'));
-    } catch {
-      setOrders([]);
-    }
     // Төлөвүүдийг минут тутам шинэчилнэ
     const timer = setInterval(() => setNow(Date.now()), 60000);
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    if (authLoading) return undefined;
+    if (!fromCloud) {
+      setOrders(loadLocalOrders());
+      return undefined;
+    }
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+    fetchUserOrders(uid)
+      .then((cloudOrders) => {
+        if (!cancelled) setOrders(cloudOrders);
+      })
+      .catch((err) => {
+        console.error('Error fetching orders:', err);
+        if (!cancelled) setError('orders.error');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, fromCloud, uid]);
+
+  const renderBody = () => {
+    if (authLoading || loading) return <p role="status">{t('orders.loading')}</p>;
+    if (error) return <p className="orders-error" role="alert">{t(error)}</p>;
+    return null;
+  };
+
+  const body = renderBody();
+
   return (
     <div className="orders-page">
       <h2>{t('orders.title')}</h2>
-      <p>{t('orders.count', { count: orders.length })}</p>
-      {orders.length === 0 ? (
+      <p className="orders-source">
+        {fromCloud ? t('orders.fromCloud', { email: user.email }) : t('orders.fromDevice')}
+      </p>
+      {body || <p>{t('orders.count', { count: orders.length })}</p>}
+      {body ? null : orders.length === 0 ? (
         <p>{t('orders.empty')}</p>
       ) : (
         <div className="orders-list">

@@ -1,5 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // Firebase-ийн тохиргоог .env файлаас уншина (кодонд нууц түлхүүр бичихгүй).
 // Create React App зөвхөн REACT_APP_ угтвартай хувьсагчийг уншдаг.
@@ -21,5 +22,7 @@ export const isFirebaseConfigured = Boolean(
 const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
 export const auth = app ? getAuth(app) : null;
+// Cloud Firestore — захиалгуудыг хэрэглэгч бүрээр хадгална
+export const db = app ? getFirestore(app) : null;
 
 export default app;
